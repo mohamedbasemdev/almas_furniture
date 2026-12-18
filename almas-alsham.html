@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>الماس الشام للأنتريهات والأركان</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --navy: #14213d;
+        --navy2: #1d2f55;
+        --gold: #c9a24b;
+        --gold2: #e6c97a;
+        --cream: #faf6ee;
+        --ink: #222;
+        --muted: #6b7280;
+        --radius: 18px;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Cairo", Tahoma, Arial, sans-serif;
+        background: var(--cream);
+        color: var(--ink);
+        line-height: 1.8;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      .container {
+        max-width: 1200px;
+        margin: auto;
+        padding: 0 20px;
+      }
+
+      /* Header */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(20, 33, 61, 0.96);
+        backdrop-filter: blur(8px);
+        color: #fff;
+        box-shadow: 0 2px 20px rgba(0, 0, 0, 0.2);
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 74px;
+        gap: 16px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 900;
+        font-size: 1.25rem;
+        color: var(--gold2);
+      }
+      .brand svg {
+        width: 44px;
+        height: 44px;
+      }
+      .links {
+        display: flex;
+        gap: 26px;
+        font-weight: 600;
+      }
+      .links a {
+        opacity: 0.85;
+        transition: 0.2s;
+        position: relative;
+      }
+      .links a:hover {
+        opacity: 1;
+        color: var(--gold2);
+      }
+      .social {
+        display: flex;
+        gap: 8px;
+      }
+      .social a {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        display: grid;
+        place-items: center;
+        transition: 0.25s;
+      }
+      .social a:hover {
+        background: var(--gold);
+        transform: translateY(-3px);
+      }
+      .social svg {
+        width: 19px;
+        height: 19px;
+        fill: #fff;
+      }
+      .burger {
+        display: none;
+        background: none;
+        border: 0;
+        color: #fff;
+        font-size: 1.8rem;
+        cursor: pointer;
+      }
+
+      /* Hero */
+      .hero {
+        background: linear-gradient(135deg, #fffaf0 0%, #f3e9d2 100%);
+        color: var(--navy);
+        overflow: hidden;
+        position: relative;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        width: 520px;
+        height: 520px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(201, 162, 75, 0.25),
+          transparent 70%
+        );
+        top: -160px;
+        left: -120px;
+      }
+      .hero .container {
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        gap: 40px;
+        align-items: center;
+        padding-top: 60px;
+        padding-bottom: 60px;
+        position: relative;
+      }
+      .tag {
+        display: inline-block;
+        background: rgba(201, 162, 75, 0.18);
+        color: var(--gold2);
+        padding: 4px 16px;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        margin-bottom: 14px;
+      }
+      .hero h1 {
+        font-size: clamp(2rem, 4.5vw, 3.3rem);
+        line-height: 1.35;
+        font-weight: 900;
+        margin-bottom: 14px;
+      }
+      .hero h1 span {
+        color: var(--gold2);
+      }
+      .hero p {
+        color: #d6dbe6;
+        font-size: 1.08rem;
+        max-width: 520px;
+        margin-bottom: 26px;
+      }
+      .btns {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 28px;
+        border-radius: 50px;
+        font-weight: 700;
+        font-family: inherit;
+        font-size: 1rem;
+        border: 0;
+        cursor: pointer;
+        transition: 0.25s;
+      }
+      .btn-gold {
+        background: linear-gradient(135deg, var(--gold), var(--gold2));
+        color: var(--navy);
+      }
+      .btn-gold:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 24px rgba(201, 162, 75, 0.45);
+      }
+      .btn-line {
+        border: 2px solid rgba(5, 5, 5, 0.4);
+        color: #000;
+        background: transparent;
+      }
+      .btn-line:hover {
+        border-color: var(--gold2);
+        color: var(--gold2);
+      }
+      .hero-img {
+        border-radius: 28px;
+        overflow: hidden;
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+        border: 4px solid rgba(201, 162, 75, 0.5);
+        aspect-ratio: 4/3;
+        background: #fff;
+      }
+      .hero-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .stats {
+        display: flex;
+        gap: 34px;
+        margin-top: 30px;
+      }
+      .stats b {
+        display: block;
+        font-size: 1.8rem;
+        color: var(--gold2);
+        line-height: 1.2;
+      }
+      .stats small {
+        color: #b9c1d3;
+      }
+
+      /* Sections */
+      section {
+        padding: 70px 0;
+      }
+      .title {
+        text-align: center;
+        margin-bottom: 34px;
+      }
+      .title h2 {
+        font-size: 2rem;
+        font-weight: 900;
+        color: var(--navy);
+      }
+      .title h2::after {
+        content: "";
+        display: block;
+        width: 70px;
+        height: 4px;
+        border-radius: 4px;
+        background: linear-gradient(90deg, var(--gold), var(--gold2));
+        margin: 8px auto 0;
+      }
+      .title p {
+        color: var(--muted);
+        margin-top: 8px;
+      }
+
+      .filters {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 34px;
+        flex-wrap: wrap;
+      }
+      .filters button {
+        font-family: inherit;
+        font-weight: 700;
+        padding: 9px 26px;
+        border-radius: 50px;
+        border: 2px solid var(--navy);
+        background: transparent;
+        color: var(--navy);
+        cursor: pointer;
+        transition: 0.2s;
+        font-size: 1rem;
+      }
+      .filters button.on,
+      .filters button:hover {
+        background: var(--navy);
+        color: var(--gold2);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+        gap: 26px;
+      }
+      .card {
+        background: #fff;
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: 0 6px 22px rgba(20, 33, 61, 0.08);
+        cursor: pointer;
+        transition: 0.3s;
+        display: block;
+        animation: up 0.5s both;
+      }
+      .card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 18px 38px rgba(20, 33, 61, 0.18);
+      }
+      .card .ph {
+        aspect-ratio: 4/3;
+        overflow: hidden;
+        position: relative;
+        background: #eee;
+      }
+      .card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: 0.5s;
+        display: block;
+      }
+      .card:hover img {
+        transform: scale(1.08);
+      }
+      .badge {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        background: var(--navy);
+        color: var(--gold2);
+        padding: 2px 14px;
+        border-radius: 50px;
+        font-size: 0.8rem;
+        font-weight: 700;
+      }
+      .play {
+        position: absolute;
+        bottom: 12px;
+        left: 12px;
+        background: rgba(255, 255, 255, 0.92);
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        color: var(--navy);
+      }
+      .card .info {
+        padding: 16px 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+      }
+      .card h3 {
+        font-size: 1.1rem;
+        color: var(--navy);
+        font-weight: 700;
+      }
+      .card .more {
+        color: var(--gold);
+        font-weight: 700;
+        font-size: 0.9rem;
+        white-space: nowrap;
+      }
+      @keyframes up {
+        from {
+          opacity: 0;
+          transform: translateY(24px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      /* About strip */
+      .features {
+        background: #fff;
+      }
+      .feat {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 22px;
+      }
+      .feat div {
+        text-align: center;
+        padding: 26px 18px;
+        border-radius: var(--radius);
+        background: var(--cream);
+        transition: 0.3s;
+      }
+      .feat div:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.08);
+      }
+      .feat i {
+        font-style: normal;
+        font-size: 2.2rem;
+        display: block;
+      }
+      .feat h4 {
+        color: var(--navy);
+        margin: 6px 0 2px;
+      }
+      .feat p {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      /* Detail */
+      #detail {
+        display: none;
+        padding: 40px 0 70px;
+      }
+      .back {
+        display: inline-flex;
+        gap: 6px;
+        align-items: center;
+        font-weight: 700;
+        color: var(--navy);
+        background: #fff;
+        padding: 8px 20px;
+        border-radius: 50px;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+        margin-bottom: 24px;
+        cursor: pointer;
+        border: 0;
+        font-family: inherit;
+        font-size: 1rem;
+      }
+      .back:hover {
+        background: var(--navy);
+        color: var(--gold2);
+      }
+      .d-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 36px;
+        align-items: start;
+      }
+      .d-img {
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 14px 40px rgba(20, 33, 61, 0.18);
+        background: #fff;
+      }
+      .d-img img {
+        width: 100%;
+        display: block;
+      }
+      .d-info h1 {
+        font-size: 2.1rem;
+        color: var(--navy);
+        font-weight: 900;
+        line-height: 1.4;
+      }
+      .d-info .price {
+        font-size: 1.5rem;
+        color: var(--gold);
+        font-weight: 900;
+        margin: 6px 0;
+      }
+      .d-info p {
+        color: #444;
+        margin: 10px 0 18px;
+      }
+      .specs {
+        list-style: none;
+        background: #fff;
+        border-radius: var(--radius);
+        padding: 8px 20px;
+        margin-bottom: 22px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+      }
+      .specs li {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 0;
+        border-bottom: 1px dashed #e5e0d3;
+      }
+      .specs li:last-child {
+        border: 0;
+      }
+      .specs b {
+        color: var(--navy);
+      }
+      .video {
+        margin-top: 40px;
+      }
+      .video h2 {
+        color: var(--navy);
+        margin-bottom: 14px;
+        font-weight: 900;
+      }
+      .vbox {
+        border-radius: 22px;
+        overflow: hidden;
+        box-shadow: 0 14px 40px rgba(20, 33, 61, 0.25);
+        color: var(--navy);
+        text-align: center;
+        max-width: 900px;
+        margin: auto;
+      }
+      .vbox iframe {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16/9;
+        border: 0;
+      }
+      .vbox.short {
+        max-width: 360px;
+      }
+      .vbox.short iframe {
+        aspect-ratio: 9/16;
+      }
+      .vbox.ph {
+        aspect-ratio: 16/9;
+        background: #f0e9d8;
+        display: grid;
+        place-items: center;
+      }
+      .vbox.vid {
+        display: flex;
+        justify-content: center;
+        overflow: visible;
+        box-shadow: none;
+        border-radius: 0;
+      }
+      .vbox video {
+        display: block;
+        max-width: 100%;
+        max-height: 80vh;
+        width: 100%;
+        height: auto;
+        border-radius: 22px;
+        box-shadow: 0 14px 40px rgba(20, 33, 61, 0.25);
+      }
+      .rel {
+        margin-top: 50px;
+      }
+      .rel h2 {
+        color: var(--navy);
+        margin-bottom: 18px;
+        font-weight: 900;
+      }
+
+      /* Footer */
+      footer {
+        background: var(--navy);
+        color: #cbd2e1;
+        padding: 46px 0 24px;
+      }
+      .f-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 30px;
+      }
+      footer h4 {
+        color: var(--gold2);
+        margin-bottom: 8px;
+      }
+      footer .social {
+        margin-top: 10px;
+      }
+      .copy {
+        text-align: center;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        margin-top: 30px;
+        padding-top: 16px;
+        font-size: 0.9rem;
+      }
+
+      .wa {
+        position: fixed;
+        bottom: 20px;
+        left: 20px;
+        z-index: 60;
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        background: #25d366;
+        display: grid;
+        place-items: center;
+        box-shadow: 0 8px 22px rgba(37, 211, 102, 0.5);
+        animation: pulse 2s infinite;
+      }
+      .wa svg {
+        width: 30px;
+        height: 30px;
+        fill: #fff;
+      }
+      @keyframes pulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6);
+        }
+        70% {
+          box-shadow: 0 0 0 16px rgba(37, 211, 102, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+        }
+      }
+
+      @media (max-width: 860px) {
+        .hero .container,
+        .d-grid {
+          grid-template-columns: 1fr;
+        }
+        .links {
+          display: none;
+          position: absolute;
+          top: 74px;
+          right: 0;
+          left: 0;
+          background: var(--navy);
+          flex-direction: column;
+          padding: 18px 24px;
+          gap: 12px;
+        }
+        .links.open {
+          display: flex;
+        }
+        .burger {
+          display: block;
+        }
+        .nav .social {
+          display: none;
+        }
+        section {
+          padding: 50px 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ===================== الهيدر ===================== -->
+    <header>
+      <div class="container nav">
+        <a href="#" class="brand" id="brandLink">
+          <!-- اللوجو: ممكن تبدله بصورة: <img src="logo.png" height="44"> -->
+          <img
+            style="width: 60px; height: 40px"
+            src="pictures/logo.png"
+            alt=""
+          />
+          <span id="factoryName"></span>
+        </a>
+        <nav class="links" id="links">
+          <a href="#" data-go="top">الرئيسية</a>
+          <a href="#catalog" data-go="catalog">الكتالوج</a>
+          <a href="#about" data-go="about">عن المصنع</a>
+          <a href="#contact" data-go="contact">اتصل بنا</a>
+        </nav>
+        <div class="social" id="socialTop"></div>
+        <button class="burger" id="burger" aria-label="القائمة">☰</button>
+      </div>
+    </header>
+
+    <div id="home">
+      <div class="hero">
+        <div class="container">
+          <div>
+            <span class="tag">✦ صناعة مصرية بجودة عالية</span>
+            <h1>
+              مصنع <span id="heroName"></span><br />لأرقى الأنتريهات والأركان
+            </h1>
+            <p style="color: #000;" id="heroText"></p>
+            <div class="btns">
+              <a href="#catalog" class="btn btn-gold" data-go="catalog"
+                >شاهد الكتالوج</a
+              >
+              <a class="btn btn-line" id="heroWa" target="_blank" rel="noopener"
+                >تواصل واتساب</a
+              >
+            </div>
+            <div class="stats" id="stats"></div>
+          </div>
+          <div class="hero-img"><img id="heroImg" alt="صورة المصنع" /></div>
+        </div>
+      </div>
+
+      <section class="features" id="about">
+        <div class="container">
+          <div class="title">
+            <h2>ليه الماس الشام؟</h2>
+            <p>اهتمامنا بالتفاصيل هو سر تميزنا</p>
+          </div>
+          <div class="feat">
+            <div>
+              <i>🪵</i>
+              <h4>خامات ممتازة</h4>
+              <p>خشب زان وأقمشة مستوردة بتتحمل الاستخدام</p>
+            </div>
+            <div>
+              <i>🎨</i>
+              <h4>تصميم حسب الطلب</h4>
+              <p>اختار الشكل واللون اللي يناسب بيتك</p>
+            </div>
+            <div>
+              <i>💎</i>
+              <h4>سعر من المصنع</h4>
+              <p>بتشتري مباشرة من غير وسيط بأفضل سعر</p>
+            </div>
+            <div>
+              <i>🛡️</i>
+              <h4>ضمان</h4>
+              <p>ضمان على الهيكل وخدمة ما بعد البيع</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== الكتالوج ===================== -->
+      <section id="catalog">
+        <div class="container">
+          <div class="title">
+            <h2>كتالوج المنتجات</h2>
+            <p>اضغط على أي صورة لمشاهدة التفاصيل والفيديو</p>
+          </div>
+          <div class="filters" id="filters">
+            <button data-f="all" class="on">الكل</button>
+            <button data-f="entree">الأنتريهات</button>
+            <button data-f="corner">الركن</button>
+          </div>
+          <div class="grid" id="grid"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================== صفحة التفاصيل ===================== -->
+    <div id="detail"><div class="container" id="detailBody"></div></div>
+
+    <!-- ===================== الفوتر ===================== -->
+    <footer id="contact">
+      <div class="container">
+        <div class="f-grid">
+          <div>
+            <h4 id="fName"></h4>
+            <p id="fAbout"></p>
+          </div>
+          <div>
+            <h4>تواصل معنا</h4>
+            <p id="fContact"></p>
+          </div>
+          <div>
+            <h4>تابعنا</h4>
+            <div class="social" id="socialBottom"></div>
+          </div>
+        </div>
+        <div class="copy" id="copy"></div>
+        <div class="copy1" id="copy1"></div>
+      </div>
+    </footer>
+
+    <a
+      class="wa"
+      id="waFloat"
+      target="_blank"
+      rel="noopener"
+      aria-label="واتساب"
+    >
+      <svg viewBox="0 0 24 24">
+        <path
+          d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.300 1.200-1.800 1.200-.5.1-1 .2-3.300-.7-2.800-1.100-4.600-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.5-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 1.900c.1.200.1.400 0 .5l-.4.600-.3.400c-.1.100-.3.300-.1.600.2.300.7 1.200 1.500 1.900 1 .9 1.900 1.200 2.200 1.300.3.100.4.100.6-.1l.8-1c.2-.2.400-.2.600-.1l1.900.9c.3.100.4.200.5.300.1.200.1.800-.1 1.400Z"
+        />
+      </svg>
+    </a>
+
+    <script>
+      /* =====================================================
+   ===================================================== */
+      const SETTINGS = {
+        name: "الماس الشام",
+        tagline:
+          "نصنع لك راحة وفخامة تدوم سنين. أنتريهات وأركان بتصميمات عصرية وكلاسيكية وخامات بنختارها بعناية.",
+        aboutFooter:
+          "مصنع متخصص في صناعة الأنتريهات والركن بأعلى جودة وأفضل سعر.",
+        phone: "201224925713", 
+        phoneDisplay: "01224925713",
+        address:
+          "العنوان: مصر, دمياط الجديدة المنطقة الصناعية امام المقابر مصنع الماس الشام",
+        heroImage: "pictures/mg.png",
+        stats: [
+          ["+15", "سنة خبرة"],
+          ["+2000", "عميل سعيد"],
+          ["100%", "صناعة يدوية"],
+        ],
+        social: {
+          facebook: "https://www.facebook.com/share/1YJmYr6XDn/",
+          instagram: "https://www.instagram.com/almas.elsham?fqnt=MXQ3NzBsaDJuNDA5OA==",
+          tiktok: "https://www.tiktok.com/@almas_elsham?_r=1&_t=ZS-9CAvdqFHTly",
+          youtube: "https://youtube.com/@almaselsham?si=bSBNRsTmhbQbQX-P",
+        },
+        programmer: "Mohamed Basem"
+      };
+
+      /* =====================================================
+   
+   ===================================================== */
+      const PRODUCTS = [
+        {
+          id: "e1",
+          type: "entree",
+          name: "أنتريه كامري",
+          color: "#7b2d3b",
+          price: " 31000 جنيه",
+          image: "pictures/camry.jpg",
+          video: "videos/camry.mp4",
+          desc: "أنتريه كلاسيكي فاخر بتفاصيل خشب منحوت وقماش مخمل ناعم. مناسب للصالات الواسعة.",
+          specs: [
+            ["الخامة", "خشب مخلط"],
+            ["القماش", "روني "],
+            ["عدد القطع", "٣ + ٣ + ١ + ١"],
+            ["اللون", "كافيه"],
+          ],
+        },
+        {
+          id: "e2",
+          type: "entree",
+          name: "أنتريه بورش",
+          color: "#1f6f5c",
+          price: " 31000 جنيه",
+          image: "pictures/porch.jpg",
+          video: "videos/porch.mp4",
+          desc: "تصميم عصري بخطوط ناعمة ولون زمردي مميز يضيف حيوية للمكان.",
+          specs: [
+            ["الخامة", "خشب مخلط"],
+            ["القماش", "روني"],
+            ["عدد القطع", "٣ + ٢ + ١ + ١"],
+            ["اللون", " كافيه"],
+          ],
+        },
+        {
+          id: "e3",
+          type: "entree",
+          name: "أنتريه VW",
+          color: "#b9a68a",
+          price: " 33000 جنيه",
+          image: "pictures/vw.jpg",
+          video: "videos/vw.mp4",
+          desc: "أنتريه بتصميم هادئ بألوان فاتحة، مثالي للديكورات الحديثة.",
+          specs: [
+            ["الخامة", "خشب زان"],
+            ["القماش", "سنوو"],
+            ["عدد القطع", "٣ + ٢ + ١ + ١"],
+            ["اللون", "كافيه"],
+          ],
+        },
+        {
+          id: "e4",
+          type: "entree",
+          name: "أنتريه MG",
+          color: "#2b3f6b",
+          price: " 29000 جنيه",
+          image: "pictures/mg.png",
+          video: "videos/mg.mp4",
+          desc: "أنتريه بتصميم هادئ بألوان غامقة, مثالي للديكورات الحديثة.",
+          specs: [
+            ["الخامة", "خشب مخلط"],
+            ["القماش", "بالماني"],
+            ["عدد القطع", "٣ + ٢ + ١ + ١"],
+            ["اللون", "بني"],
+          ],
+        },
+        {
+          id: "e5",
+          type: "entree",
+          name: "أنتريه هافال",
+          color: "#2b3f6b",
+          price: "30000 جنيه",
+          image: "pictures/haval.jpg",
+          video: "videos/haval.mp4",
+          desc: "أنتريه بتصميم هادئ بألوان فاتحة، مثالي للديكورات الحديثة.",
+          specs: [
+            ["الخامة", "خشب زان"],
+            ["القماش", "هارد"],
+            ["عدد القطع", "٣ + ٢ + ١ + ١"],
+            ["اللون", "بني"],
+          ],
+        },
+        {
+          id: "e6",
+          type: "entree",
+          name: "أنتريه هوندا",
+          color: "#2b3f6b",
+          price: "29000 جنيه",
+          image: "pictures/honda.jpg",
+          video: "videos/honda.mp4",
+          desc: "أنتريه بتصميم هادئ بألوان فاتحة، مثالي للديكورات الحديثة.",
+          specs: [
+            ["الخامة", "خشب مخلط"],
+            ["القماش", "جافا"],
+            ["عدد القطع", "٣ + ٢ + ١ + ١"],
+            ["اللون", "بيج"],
+          ],
+        },
+        {
+          id: "e7",
+          type: "entree",
+          name: "أنتريه جاكور",
+          color: "#2b3f6b",
+          price: "30000 جنيه",
+          image: "pictures/gaghour.jpg",
+          video: "videos/gaghour.mp4",
+          desc: "أنتريه بتصميم هادئ بألوان فاتحة، مثالي للديكورات الحديثة.",
+          specs: [
+            ["الخامة", "خشب مخلط"],
+            ["القماش", "روني"],
+            ["عدد القطع", "٣ + ٢ + ١ + ١"],
+            ["اللون", "بيج"],
+          ],
+        },
+        {
+          id: "e8",
+          type: "entree",
+          name: "أنتريه بورا",
+          color: "#2b3f6b",
+          price: "27500 جنيه",
+          image: "pictures/pora.jpg",
+          video: "videos/pora.mp4",
+          desc: "أنتريه بتصميم هادئ بألوان فاتحة، مثالي للديكورات الحديثة.",
+          specs: [
+            ["الخامة", "خشب مخلط"],
+            ["القماش", "بوس"],
+            ["عدد القطع", "٣ + ٢ + ١ + ١"],
+            ["اللون", "بيج"],
+          ],
+        },
+        {
+          id: "e9",
+          type: "entree",
+          name: "أنتريه اودي",
+          color: "#2b3f6b",
+          price: "28000 جنيه",
+          image: "pictures/audi.jpg",
+          video: "videos/audi.mp4",
+          desc: "أنتريه بتصميم هادئ بألوان فاتحة، مثالي للديكورات الحديثة.",
+          specs: [
+            ["الخامة", "خشب زان"],
+            ["القماش", "وودي"],
+            ["عدد القطع", "٣ + ٢ + ١ + ١"],
+            ["اللون", "بني وبيج"],
+          ],
+        },
+        {
+          id: "e10",
+          type: "entree",
+          name: "أنتريه بيجو",
+          color: "#2b3f6b",
+          price: "29000 جنيه",
+          image: "pictures/bejo.jpg",
+          video: "videos/bejo.mp4",
+          desc: "أنتريه بتصميم هادئ بألوان فاتحة، مثالي للديكورات الحديثة.",
+          specs: [
+            ["الخامة", "خشب مخلط"],
+            ["القماش", "جافا"],
+            ["عدد القطع", "٣ + ٢ + ١ + ١"],
+            ["اللون", "رمادي"],
+          ],
+        },
+        {
+          id: "e11",
+          type: "entree",
+          name: "أنتريه كاديلاك",
+          color: "#2b3f6b",
+          price: "29500 جنيه",
+          image: "pictures/cadilac.jpg",
+          video: "videos/cadilac.mp4",
+          desc: "أنتريه بتصميم هادئ بألوان فاتحة، مثالي للديكورات الحديثة.",
+          specs: [
+            ["الخامة", "خشب مخلط"],
+            ["القماش", "جافا"],
+            ["عدد القطع", "٣ + ٢ + ١ + ١"],
+            ["اللون", "بني وبيج"],
+          ],
+        },
+        {
+          id: "c1",
+          type: "corner",
+          name: "ركنة نيسان",
+          color: "#3b7f94",
+          price: "27000 جنيه",
+          image: "pictures/nisan.jpg",
+          video: "videos/nisan.mp4",
+          desc: "ركن واسع ومريح بتصميم حرف L، مناسب للجلسات العائلية الكبيرة.",
+          specs: [
+            ["الخامة", "خشب زان"],
+            ["القماش", "ماب"],
+            ["المقاسات", "٣٢٠ × ٣٣٠ سم"],
+            ["اللون", "بيج وبني"],
+          ],
+        },
+        {
+          id: "c2",
+          type: "corner",
+          name: "ركنة لادا",
+          color: "#8a8f98",
+          price: "22000 جنيه",
+          image: "pictures/lada.jpg",
+          video: "videos/lada.mp4",
+          desc: "ركن مودرن بمخدات إضافية وإسفنج عالي الكثافة لراحة تدوم.",
+          specs: [
+            ["الخامة", "خشب زان"],
+            ["القماش", "كلام"],
+            ["المقاسات", "٣٢٠ × ٢٠٠ سم"],
+            ["اللون", "رمادي"],
+          ],
+        },
+        {
+          id: "c3",
+          type: "corner",
+          name: "ركنة ايفلين",
+          color: "#a8782a",
+          price: "22000 جنيه",
+          image: "pictures/evelen.jpg",
+          video: "videos/evelen.mp4",
+          desc: "ركن بلمسة دافئة وألوان ترابية تناسب كل الأذواق.",
+          specs: [
+            ["الخامة", "خشب زان"],
+            ["القماش", "سيمو"],
+            ["المقاسات", "٣٠٠ × ٢٠٠ سم"],
+            ["اللون", "رمادي"],
+          ],
+        },
+        {
+          id: "c4",
+          type: "corner",
+          name: "ركنة سمارة",
+          color: "#9b2335",
+          price: "16000 جنيه",
+          image: "pictures/samara.jpg",
+          video: "videos/samara.mp4",
+          desc: "ركن جريء بلون أحمر ياقوتي للي بيحب الألوان القوية.",
+          specs: [
+            ["الخامة", "خشب زان"],
+            ["القماش", "جيرمن"],
+            ["المقاسات", "275 × 275 سم"],
+            ["اللون", "كحلي"],
+          ],
+        },
+      ];
+
+      /* ================= الكود (مش لازم تعدّل تحته) ================= */
+      const $ = (s) => document.querySelector(s);
+      const ICONS = {
+        facebook:
+          '<path d="M13.5 22v-8.2h2.8l.5-3.300h-3.300V8.400c0-1 .4-1.700 1.800-1.700h1.600V3.800c-.3 0-1.300-.1-2.400-.1-2.400 0-4 1.500-4 4.100v2.700H7.700v3.300h2.800V22h3Z"/>',
+        instagram:
+          '<path d="M7.500 2h9A5.500 5.500 0 0 1 22 7.500v9a5.500 5.500 0 0 1-5.500 5.500h-9A5.500 5.500 0 0 1 2 16.500v-9A5.500 5.500 0 0 1 7.500 2Zm0 2A3.500 3.500 0 0 0 4 7.500v9A3.500 3.500 0 0 0 7.500 20h9a3.500 3.500 0 0 0 3.500-3.500v-9A3.500 3.500 0 0 0 16.500 4h-9ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.300-3.100a1.200 1.200 0 1 1 0 2.400 1.200 1.200 0 0 1 0-2.400Z"/>',
+        tiktok:
+          '<path d="M16.600 2h-3.200v13.200a2.800 2.800 0 1 1-2-2.700V9.200a6 6 0 1 0 5.200 5.900V8.400a7.200 7.200 0 0 0 4.200 1.300V6.500A4.200 4.200 0 0 1 16.600 2Z"/>',
+        youtube:
+          '<path d="M21.600 7.200a2.500 2.500 0 0 0-1.800-1.800C18.200 5 12 5 12 5s-6.200 0-7.800.4A2.500 2.500 0 0 0 2.400 7.200C2 8.800 2 12 2 12s0 3.200.4 4.800a2.500 2.500 0 0 0 1.800 1.800C5.800 19 12 19 12 19s6.200 0 7.800-.4a2.500 2.500 0 0 0 1.800-1.800c.4-1.600.4-4.800.4-4.800s0-3.200-.4-4.800ZM10 15V9l5.200 3-5.200 3Z"/>',
+      };
+      const waLink = (msg = "") =>
+        `https://wa.me/${SETTINGS.phone}${
+          msg ? `?text=${encodeURIComponent(msg)}` : ""
+        }`;
+
+      /* صور افتراضية مرسومة بالكود (SVG) لحد ما تحط صورك */
+      function shade(hex, p) {
+        const n = parseInt(hex.slice(1), 16);
+        let r = n >> 16,
+          g = (n >> 8) & 255,
+          b = n & 255;
+        const f = (v) =>
+          Math.max(
+            0,
+            Math.min(255, Math.round(v + (p > 0 ? (255 - v) * p : v * p)))
+          );
+        return `rgb(${f(r)},${f(g)},${f(b)})`;
+      }
+      function placeholder(p) {
+        const c = p.color,
+          d = shade(c, -0.25),
+          l = shade(c, 0.18);
+        const sofa =
+          p.type === "corner"
+            ? `<rect x="130" y="150" width="430" height="70" rx="26" fill="${d}"/>
+    <rect x="460" y="150" width="100" height="190" rx="26" fill="${d}"/>
+    <rect x="140" y="205" width="330" height="70" rx="14" fill="${c}"/>
+    <rect x="460" y="205" width="100" height="135" rx="14" fill="${c}"/>
+    <rect x="150" y="212" width="105" height="50" rx="12" fill="${l}"/><rect x="262" y="212" width="105" height="50" rx="12" fill="${l}"/><rect x="374" y="212" width="90" height="50" rx="12" fill="${l}"/>
+    <rect x="125" y="170" width="38" height="125" rx="16" fill="${d}"/>
+    <rect x="160" y="290" width="10" height="26" fill="#3a2a1d"/><rect x="540" y="338" width="10" height="26" fill="#3a2a1d"/><rect x="470" y="338" width="10" height="26" fill="#3a2a1d"/>`
+            : `<rect x="140" y="140" width="420" height="110" rx="34" fill="${d}"/>
+    <rect x="115" y="200" width="60" height="110" rx="22" fill="${c}"/><rect x="525" y="200" width="60" height="110" rx="22" fill="${c}"/>
+    <rect x="170" y="215" width="360" height="85" rx="16" fill="${c}"/>
+    <rect x="178" y="224" width="112" height="62" rx="12" fill="${l}"/><rect x="294" y="224" width="112" height="62" rx="12" fill="${l}"/><rect x="410" y="224" width="112" height="62" rx="12" fill="${l}"/>
+    <rect x="140" y="305" width="12" height="28" fill="#3a2a1d"/><rect x="548" y="305" width="12" height="28" fill="#3a2a1d"/>`;
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 525"><defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6efe0"/><stop offset="1" stop-color="#e8dcc2"/></linearGradient></defs><rect width="700" height="525" fill="url(#w)"/><rect y="370" width="700" height="155" fill="#d9c9a6"/><ellipse cx="350" cy="372" rx="250" ry="16" fill="rgba(0,0,0,.12)"/>${sofa}<path d="M330 30l22 28-22 34-22-34z" fill="#c9a24b" opacity=".85"/></svg>`;
+        return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+      }
+      const imgOf = (p) => p.image || placeholder(p);
+      function heroPlaceholder() {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3e9d2"/><stop offset="1" stop-color="#e2d2ae"/></linearGradient></defs><rect width="800" height="600" fill="url(#a)"/><rect y="430" width="800" height="170" fill="#cdb98f"/><rect x="540" y="80" width="170" height="230" fill="#fff" stroke="#c9a24b" stroke-width="8"/><path d="M625 80v230M540 195h170" stroke="#c9a24b" stroke-width="5"/><ellipse cx="380" cy="440" rx="290" ry="18" fill="rgba(0,0,0,.14)"/><rect x="120" y="270" width="500" height="130" rx="40" fill="#14213d"/><rect x="95" y="340" width="70" height="120" rx="26" fill="#1d2f55"/><rect x="575" y="340" width="70" height="120" rx="26" fill="#1d2f55"/><rect x="160" y="355" width="420" height="100" rx="18" fill="#1d2f55"/><rect x="170" y="365" width="130" height="70" rx="14" fill="#34497a"/><rect x="305" y="365" width="130" height="70" rx="14" fill="#34497a"/><rect x="440" y="365" width="130" height="70" rx="14" fill="#34497a"/><path d="M200 120h120l-60 90z" fill="#c9a24b" opacity=".9"/><rect x="255" y="40" width="10" height="80" fill="#c9a24b"/></svg>`;
+        return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+      }
+
+      function videoHTML(url) {
+        if (!url)
+          return `<div><div style="font-size:3rem">▶</div><p>الفيديو هيظهر هنا<br><small>ضيف رابط الفيديو في ملف الموقع</small></p></div>`;
+        const yt = url.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
+        if (yt)
+          return `<iframe src="https://www.youtube.com/embed/${yt[1]}" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+        return `<video src="${url}" controls playsinline></video>`;
+      }
+
+      /* الهيدر والواجهة والفوتر */
+      function setup() {
+        const S = SETTINGS;
+        document.title = `${S.name} | أنتريهات وأركان`;
+        ["#factoryName", "#heroName", "#fName"].forEach(
+          (s) => ($(s).textContent = S.name)
+        );
+        $("#heroText").textContent = S.tagline;
+        $("#fAbout").textContent = S.aboutFooter;
+        $("#heroImg").src = S.heroImage || heroPlaceholder();
+        $("#stats").innerHTML = S.stats
+          .map(([a, b]) => `<div><b>${a}</b><small>${b}</small></div>`)
+          .join("");
+        $("#heroWa").href = waLink(
+          "السلام عليكم، عايز أستفسر عن الأنتريهات والأركان"
+        );
+        $("#waFloat").href = waLink("السلام عليكم");
+        $("#fContact").innerHTML = `📞 ${S.phoneDisplay}<br>📍 ${S.address}`;
+        $("#copy").textContent = `© ${new Date().getFullYear()} ${
+          S.name
+        } — جميع الحقوق محفوظة`;
+        $("#copy1").innerHTML = `© <b>${S.programmer}</b>`;
+        const soc = Object.entries(S.social)
+          .filter(([k, v]) => v && ICONS[k])
+          .map(
+            ([k, v]) =>
+              `<a href="${v}" target="_blank" rel="noopener" aria-label="${k}"><svg viewBox="0 0 24 24">${ICONS[k]}</svg></a>`
+          )
+          .join("");
+        $("#socialTop").innerHTML = soc;
+        $("#socialBottom").innerHTML = soc;
+      }
+
+      /* الكتالوج */
+      let filter = "all";
+      function cardHTML(p, i) {
+        return `<a class="card" href="#${p.id}" style="animation-delay:${
+          i * 60
+        }ms">
+    <div class="ph"><img src="${imgOf(p)}" alt="${
+          p.name
+        }" loading="lazy"><span class="badge">${
+          p.type === "corner" ? "ركن" : "أنتريه"
+        }</span><span class="play">▶</span></div>
+    <div class="info"><h3>${
+      p.name
+    }</h3><span class="more">التفاصيل ←</span></div></a>`;
+      }
+      function renderGrid() {
+        const list = PRODUCTS.filter(
+          (p) => filter === "all" || p.type === filter
+        );
+        $("#grid").innerHTML = list.map(cardHTML).join("");
+      }
+      $("#filters").addEventListener("click", (e) => {
+        const b = e.target.closest("button");
+        if (!b) return;
+        filter = b.dataset.f;
+        document
+          .querySelectorAll("#filters button")
+          .forEach((x) => x.classList.toggle("on", x === b));
+        renderGrid();
+      });
+
+      /* صفحة التفاصيل */
+      function renderDetail(p) {
+        const rel = PRODUCTS.filter(
+          (x) => x.type === p.type && x.id !== p.id
+        ).slice(0, 3);
+        $("#detailBody").innerHTML = `
+    <button class="back" id="backBtn">→ رجوع للكتالوج</button>
+    <div class="d-grid">
+      <div class="d-img"><img src="${imgOf(p)}" alt="${p.name}"></div>
+      <div class="d-info">
+        <span class="tag" style="background:rgba(20,33,61,.08);color:var(--navy)">${
+          p.type === "corner" ? "ركن" : "أنتريه"
+        }</span>
+        <h1>${p.name}</h1>
+        <div class="price">${p.price || ""}</div>
+        <p>${p.desc || ""}</p>
+        <ul class="specs">${(p.specs || [])
+          .map(([a, b]) => `<li><span>${a}</span><b>${b}</b></li>`)
+          .join("")}</ul>
+        <a class="btn btn-gold" target="_blank" rel="noopener" href="${waLink(
+          `السلام عليكم، عايز أستفسر عن: ${p.name}`
+        )}">اطلب عبر واتساب</a>
+      </div>
+    </div>
+    <div class="video"><h2>🎬 فيديو ${p.name}</h2><div class="vbox">${videoHTML(
+          p.video
+        )}</div></div>
+    ${
+      rel.length
+        ? `<div class="rel"><h2>قد يعجبك أيضًا</h2><div class="grid">${rel
+            .map(cardHTML)
+            .join("")}</div></div>`
+        : ""
+    }`;
+        $("#backBtn").onclick = () => {
+          location.hash = "catalog";
+        };
+      }
+
+      /* التنقل بين الصفحات */
+      function route() {
+        const h = decodeURIComponent(location.hash.slice(1));
+        const p = PRODUCTS.find((x) => x.id === h);
+        if (p) {
+          $("#home").style.display = "none";
+          $("#detail").style.display = "block";
+          renderDetail(p);
+          window.scrollTo(0, 0);
+        } else {
+          $("#home").style.display = "block";
+          $("#detail").style.display = "none";
+          const el = h ? document.getElementById(h) : null;
+          el
+            ? setTimeout(() => el.scrollIntoView(), 30)
+            : window.scrollTo(0, 0);
+        }
+        $("#links").classList.remove("open");
+      }
+      addEventListener("hashchange", route);
+      $("#burger").onclick = () => $("#links").classList.toggle("open");
+      $("#brandLink").onclick = (e) => {
+        e.preventDefault();
+        location.hash === "" ? window.scrollTo(0, 0) : (location.hash = "");
+      };
+      document.querySelectorAll("[data-go]").forEach((a) =>
+        a.addEventListener("click", (e) => {
+          e.preventDefault();
+          const t = a.dataset.go;
+          if (t === "top") {
+            location.hash = "";
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            return;
+          }
+          if (location.hash.slice(1) === t) {
+            document.getElementById(t).scrollIntoView({ behavior: "smooth" });
+            return;
+          }
+          location.hash = t;
+        })
+      );
+
+      setup();
+      renderGrid();
+      route();
+    </script>
+  </body>
+</html>
